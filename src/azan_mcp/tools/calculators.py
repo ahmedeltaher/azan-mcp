@@ -44,6 +44,10 @@ def _calculate_zakat_impl(
         raise ValueError(f"wealth_type must be one of: {', '.join(valid_types)}. Got: {wealth_type!r}")
     if amount <= 0:
         raise ValueError(f"amount must be positive, got {amount}")
+    if gold_price_per_gram is not None and gold_price_per_gram <= 0:
+        raise ValueError(f"gold_price_per_gram must be positive, got {gold_price_per_gram}")
+    if silver_price_per_gram is not None and silver_price_per_gram <= 0:
+        raise ValueError(f"silver_price_per_gram must be positive, got {silver_price_per_gram}")
 
     nisab_value: float
     nisab_basis: str

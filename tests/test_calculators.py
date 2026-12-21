@@ -110,3 +110,14 @@ def test_inheritance_aul_applied():
 def test_inheritance_invalid_estate():
     with pytest.raises(ValueError, match="estate_value"):
         _calculate_inheritance_basic_impl(-1_000)
+
+
+def test_calculate_zakat_rejects_non_positive_metal_prices():
+    with pytest.raises(ValueError, match="gold_price_per_gram must be positive"):
+        _calculate_zakat_impl("gold", 1000.0, gold_price_per_gram=0.0)
+    with pytest.raises(ValueError, match="silver_price_per_gram must be positive"):
+        _calculate_zakat_impl("silver", 1000.0, silver_price_per_gram=-1.5)
+    with pytest.raises(ValueError, match="silver_price_per_gram must be positive"):
+        _calculate_zakat_impl("cash", 1000.0, silver_price_per_gram=0.0)
+    with pytest.raises(ValueError, match="gold_price_per_gram must be positive"):
+        _calculate_zakat_impl("cash", 1000.0, gold_price_per_gram=-50.0)
